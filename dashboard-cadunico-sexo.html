@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Pessoas cadastradas no Cadastro Único por sexo — Vale do Paraíso/RO</title>
+<meta name="description" content="Pessoas cadastradas no Cadastro Único por sexo, a cada mês, de agosto de 2012 a novembro de 2026. Os valores são o estoque de cadastrados no mês — não somar meses.">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f2f4f8; --surface:#fbfcfe; --surface-deep:#e2e6f0;
+    --text:#1d1d33; --dim:#5b5b70; --border:#c6cddd;
+    --accent:#232347; --accent-deep:#232347; --accent-ink:#ffffff;
+    --hi:#c2187b; --hi-bg:#ff2d8f; --radius:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171724; --surface:#222233; --surface-deep:#32324a;
+      --text:#eef0fa; --dim:#a8adc9; --border:#3f4260;
+      --accent:#9aa3e8; --accent-deep:#c2c8f5; --accent-ink:#ffffff;
+      --hi:#ff2d8f; --hi-bg:#ff2d8f;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
+  .font-display{font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}
+  main{max-width:768px;margin:0 auto;padding:0 16px 40px}
+  @media (min-width:640px){main{padding:0 24px 48px}}
+  header{padding-top:24px}
+  .kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--hi)}
+  h1{font-size:30px;line-height:1.2;font-weight:600;margin-top:8px}
+  @media (min-width:640px){h1{font-size:36px}}
+  .lede{margin-top:8px;font-size:14px;color:var(--dim);max-width:62ch}
+  section.card{background:var(--surface);border-radius:var(--radius);padding:20px;margin-top:16px}
+  @media (min-width:640px){section.card{padding:24px}}
+  section.card h2{font-size:20px;font-weight:600}
+  section.card .sub{margin-top:4px;font-size:14px;color:var(--dim)}
+  .hero-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+  .hero-head h2{font-size:14px;font-weight:600;color:var(--dim)}
+  .hero-head h2 strong{color:var(--text)}
+  .hero-value{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 16px;margin-top:12px}
+  .hero-value .big{font-size:60px;line-height:1;font-weight:600;color:var(--accent-deep)}
+  .hero-value .cap{padding-bottom:6px;font-size:14px;color:var(--dim);max-width:26ch}
+  .hero-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--border);margin-top:20px;padding-top:16px}
+  .hero-split .lbl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+  .hero-split .num{font-size:30px;font-weight:600;margin-top:4px}
+  .hero-split .unit{font-size:12px;color:var(--dim)}
+  dl.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;border-top:1px solid var(--border);margin-top:20px;padding-top:16px}
+  @media (min-width:640px){dl.stats{grid-template-columns:repeat(4,1fr)}}
+  dl.stats dt{font-size:12px;color:var(--dim)}
+  dl.stats dd{margin-top:2px;font-size:14px;font-weight:600}
+  .note{margin-top:16px;font-size:12px;line-height:1.6;color:var(--dim)}
+  .filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:32px}
+  .filter .flabel{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-right:2px}
+  .chip{border:1px solid transparent;border-radius:999px;padding:8px 14px;min-height:36px;font-size:14px;font-weight:500;cursor:pointer;background:var(--surface);color:var(--accent-deep);font-family:inherit}
+  .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .chip:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+  .chart-wrap{margin-top:16px;position:relative}
+  svg.chart{display:block;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:12px;color:var(--dim)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .swatch{display:inline-block;width:14px;height:10px;border-radius:2px;flex:none}
+  .tooltip{position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;background:var(--text);color:var(--bg);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.5;white-space:nowrap;z-index:5;transform:translate(-50%,calc(-100% - 10px))}
+  .tooltip b{font-size:13px}
+  .tooltip .tt-dim{opacity:.75}
+  .table-scroll{overflow-x:auto;margin-top:16px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--border);vertical-align:top}
+  thead th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rowhead{text-align:left;font-weight:500}
+  .rowhead .sub2,.cellsub{display:block;font-size:12px;font-weight:400;color:var(--dim)}
+  .strong{font-weight:600}
+  .gap-note{font-size:12px;font-style:italic;color:var(--dim)}
+  .bar-row{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:14px}
+  .bar-row:last-child{border-bottom:0}
+  .bar-row .blbl{font-weight:500}
+  .bar-track{height:18px;background:var(--surface-deep);border-radius:4px;overflow:hidden}
+  .bar-fill{height:100%;border-radius:4px}
+  .bar-row .bnum{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .bar-row .bnum .pct{display:block;font-size:11px;font-weight:400;color:var(--dim)}
+  @media (max-width:480px){table{font-size:13px}th,td{padding:7px 4px}.bar-row{grid-template-columns:92px 1fr 56px}}
+  footer{margin-top:24px;padding:0 4px;font-size:12px;line-height:1.7;color:var(--dim)}
+  footer a{color:var(--accent-deep);font-weight:500}
+  a{display:inline-block;padding:2px 0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Proteção Social Básica · Cadastro Único</p>
+    <h1 class="font-display">Pessoas cadastradas no Cadastro Único por sexo</h1>
+    <p class="lede">Pessoas cadastradas no Cadastro Único por sexo, a cada mês, de agosto de 2012 a novembro de 2026. Os valores são o estoque de cadastrados no mês — não somar meses.</p>
+  </header>
+
+  <section class="card" aria-labelledby="hero-title">
+    <div class="hero-head">
+      <h2 id="hero-title">Último mês com dados · <strong>novembro de 2026</strong></h2>
+    </div>
+    <div class="hero-value">
+      <span class="big font-display">3.976</span>
+      <span class="cap">pessoas no mês — total do indicador</span>
+    </div>
+    <div class="hero-split">
+<div><p class="lbl"><span class="dot" style="background:#ff2d8f"></span>Mulheres</p><p class="num font-display">2.058</p><p class="unit">51.8% do total no mês</p></div>
+<div><p class="lbl"><span class="dot" style="background:#00b8d9"></span>Homens</p><p class="num font-display">1.918</p><p class="unit">48.2% do total no mês</p></div>
+    </div>
+    <dl class="stats">
+      <div><dt>Média mensal</dt><dd>4.088,1</dd></div>
+      <div><dt>Maior mês</dt><dd>5.432 · jan/2013</dd></div>
+      <div><dt>Menor mês</dt><dd>3.151 · set/2017</dd></div>
+      <div><dt>Meses com dados</dt><dd>171</dd></div>
+    </dl>
+    <p class="note">Ciano elétrico (#00D2FF) para os homens e fúcsia faísca (#FF2D8F) para as mulheres, nas cores enviadas por Alex. O total por sexo não coincide com o total por faixa etária nos meses mais antigos (72 de 171 meses), porque as faixas de 0 a 6 anos não eram publicadas naquele painel; de mai/2020 em diante os dois painéis coincidem. O mês de abril de 2025 não tem registro na fonte.</p>
+  </section>
+
+  <div class="filter" role="group" aria-label="Filtrar por ano">
+    <span class="flabel">Ver período:</span>
+    <button type="button" class="chip" data-year="all" aria-pressed="true">Série completa</button><button type="button" class="chip" data-year="2012" aria-pressed="false">2012</button><button type="button" class="chip" data-year="2013" aria-pressed="false">2013</button><button type="button" class="chip" data-year="2014" aria-pressed="false">2014</button><button type="button" class="chip" data-year="2015" aria-pressed="false">2015</button><button type="button" class="chip" data-year="2016" aria-pressed="false">2016</button><button type="button" class="chip" data-year="2017" aria-pressed="false">2017</button><button type="button" class="chip" data-year="2018" aria-pressed="false">2018</button><button type="button" class="chip" data-year="2019" aria-pressed="false">2019</button><button type="button" class="chip" data-year="2020" aria-pressed="false">2020</button><button type="button" class="chip" data-year="2021" aria-pressed="false">2021</button><button type="button" class="chip" data-year="2022" aria-pressed="false">2022</button><button type="button" class="chip" data-year="2023" aria-pressed="false">2023</button><button type="button" class="chip" data-year="2024" aria-pressed="false">2024</button><button type="button" class="chip" data-year="2025" aria-pressed="false">2025</button><button type="button" class="chip" data-year="2026" aria-pressed="false">2026</button>
+  </div>
+
+  <section class="card" aria-labelledby="chart1-title">
+    <h2 class="font-display" id="chart1-title">Total por mês</h2>
+    <p class="sub" id="chart1-note"></p>
+    <div class="chart-wrap">
+      <div id="chart1"></div>
+      <div class="tooltip" id="tip1" role="status"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="dist-title">
+    <h2 class="font-display" id="dist-title">Como o total se divide em novembro de 2026</h2>
+    <p class="sub">Distribuição do último mês com dados, por categoria.</p>
+    <div style="margin-top:12px">
+<div class="bar-row"><span class="blbl">Homens</span><span class="bar-track"><span class="bar-fill" style="display:block;width:93.2%;background:#00b8d9"></span></span><span class="bnum">1.918<span class="pct">48.2%</span></span></div>
+<div class="bar-row"><span class="blbl">Mulheres</span><span class="bar-track"><span class="bar-fill" style="display:block;width:100.0%;background:#ff2d8f"></span></span><span class="bnum">2.058<span class="pct">51.8%</span></span></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="annual-title">
+    <h2 class="font-display" id="annual-title">Resumo por ano</h2>
+    <p class="sub">Médias mensais de cada ano, calculadas sobre os meses com registro na fonte.</p>
+    <div class="table-scroll" style="margin-top:0">
+    <table>
+      <thead><tr><th scope="col">Ano</th><th scope="col" class="num">Média/mês</th><th scope="col" class="num">Maior mês</th><th scope="col" class="num">Menor mês</th></tr></thead>
+      <tbody id="annual-body"></tbody>
+    </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="monthly-title">
+    <h2 class="font-display" id="monthly-title">Detalhamento mês a mês</h2>
+    <div class="table-scroll">
+    <table>
+      <thead><tr><th scope="col">Mês</th><th scope="col" class="num">Homens</th><th scope="col" class="num">Mulheres</th><th scope="col" class="num">Total</th></tr></thead>
+      <tbody id="monthly-body"></tbody>
+    </table>
+    </div>
+    <p class="note">Meses sem registro na fonte não aparecem na linha do tempo; valores em branco nunca foram tratados como zero.</p>
+  </section>
+
+  <footer>
+    <p>Fonte: Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS) — VisData, indicador “Número de pessoas cadastradas no Cadastro Único, por sexo”, Vale do Paraíso/RO (código IBGE 110180). Dados consultados em 08/12/2026. <a href="https://visdata.mds.gov.br/vis/data3/v.php?q[]=oNOclsLerpibuKep3bV%2Bymipx92g5m9jjq16ZHR1ZWu0a32AbVqIkmCabq%2FQ4MWjm7WWrdyuubelnJLHlNawmJjhrqCvrXB135q5wZxoktSo12CmwvO8k6KtoqPnoru9cpO4zabPeJm%2B58CZd4Obm%2BWssolyoMzOr7gA7crgv6NcrJpa6Z7AwaaOyoGX2V2mwvO8VKmpqJ3upba8pk26wpfLsKfP3LGVr2ijqZl8rrKYoMvToooAzcvksKNflvj05p6%2FvVeRvIGjz7CmzNzAVKC3Va3esbxunZLEyqHTq6J93q6YnbuprNqdrsFXm8aBdsuhlNDvv6NcC8%2Bo4py8yqdo092vpQ%3D%3D&ag=m&codigo=110180">Ver o painel original no VisData</a> Versão pública do Observatório Socioassistencial de Vale do Paraíso/RO.</p>
+  </footer>
+</main>
+<script>
+
+"use strict";
+var DATA = [["2012-08", 2598, 2678, 5276], ["2012-09", 2605, 2687, 5292], ["2012-10", 2618, 2698, 5316], ["2012-11", 2646, 2738, 5384], ["2012-12", 2665, 2761, 5426], ["2013-03", 2656, 2748, 5404], ["2013-05", 2637, 2723, 5360], ["2013-06", 2635, 2714, 5349], ["2013-01", 2668, 2764, 5432], ["2013-02", 2663, 2760, 5423], ["2013-04", 2648, 2725, 5373], ["2013-07", 2618, 2701, 5319], ["2013-08", 2633, 2723, 5356], ["2013-09", 2635, 2729, 5364], ["2013-12", 2623, 2725, 5348], ["2013-10", 2627, 2728, 5355], ["2013-11", 2629, 2725, 5354], ["2014-02", 2626, 2722, 5348], ["2014-06", 2599, 2697, 5296], ["2014-12", 2613, 2701, 5314], ["2014-01", 2628, 2729, 5357], ["2014-04", 2619, 2710, 5329], ["2014-05", 2614, 2705, 5319], ["2014-03", 2617, 2710, 5327], ["2014-07", 2605, 2710, 5315], ["2014-09", 2607, 2708, 5315], ["2014-08", 2617, 2724, 5341], ["2014-10", 2622, 2709, 5331], ["2014-11", 2612, 2701, 5313], ["2015-09", 2014, 2123, 4137], ["2015-03", 2169, 2269, 4438], ["2015-06", 2180, 2275, 4455], ["2015-02", 2140, 2236, 4376], ["2015-10", 2007, 2111, 4118], ["2015-04", 2172, 2270, 4442], ["2015-07", 2040, 2141, 4181], ["2015-11", 1996, 2105, 4101], ["2015-08", 2040, 2141, 4181], ["2015-05", 2187, 2281, 4468], ["2015-01", 2143, 2234, 4377], ["2015-12", 1986, 2094, 4080], ["2016-06", 1809, 1913, 3722], ["2016-05", 1816, 1921, 3737], ["2016-07", 1802, 1910, 3712], ["2016-11", 1788, 1893, 3681], ["2016-10", 1799, 1900, 3699], ["2016-08", 1805, 1910, 3715], ["2016-02", 1808, 1918, 3726], ["2016-12", 1624, 1726, 3350], ["2016-01", 1810, 1922, 3732], ["2016-03", 1795, 1900, 3695], ["2016-04", 1817, 1922, 3739], ["2016-09", 1806, 1910, 3716], ["2017-07", 1731, 1849, 3580], ["2017-11", 1567, 1670, 3237], ["2017-01", 1689, 1792, 3481], ["2017-03", 1702, 1810, 3512], ["2017-04", 1716, 1822, 3538], ["2017-12", 1603, 1701, 3304], ["2017-08", 1739, 1851, 3590], ["2017-09", 1527, 1624, 3151], ["2017-02", 1691, 1794, 3485], ["2017-05", 1726, 1835, 3561], ["2017-10", 1546, 1643, 3189], ["2017-06", 1716, 1829, 3545], ["2018-05", 1706, 1813, 3519], ["2018-01", 1603, 1701, 3304], ["2018-03", 1576, 1676, 3252], ["2018-10", 1712, 1821, 3533], ["2018-07", 1740, 1833, 3573], ["2018-06", 1736, 1832, 3568], ["2018-08", 1646, 1739, 3385], ["2018-11", 1736, 1833, 3569], ["2018-02", 1624, 1721, 3345], ["2018-12", 1718, 1819, 3537], ["2018-09", 1681, 1784, 3465], ["2018-04", 1623, 1728, 3351], ["2019-07", 1808, 1948, 3756], ["2019-05", 1798, 1923, 3721], ["2019-10", 1789, 1932, 3721], ["2019-08", 1829, 1960, 3789], ["2019-11", 1798, 1944, 3742], ["2019-03", 1768, 1873, 3641], ["2019-06", 1803, 1941, 3744], ["2019-04", 1763, 1887, 3650], ["2019-02", 1748, 1864, 3612], ["2019-01", 1721, 1826, 3547], ["2019-12", 1806, 1957, 3763], ["2019-09", 1775, 1913, 3688], ["2020-12", 1868, 2010, 3878], ["2020-03", 1809, 1965, 3774], ["2020-02", 1794, 1951, 3745], ["2020-01", 1818, 1964, 3782], ["2020-05", 1838, 2000, 3838], ["2020-07", 1866, 2021, 3887], ["2020-04", 1824, 1980, 3804], ["2020-10", 1908, 2060, 3968], ["2020-06", 1849, 2006, 3855], ["2020-11", 1865, 2008, 3873], ["2020-08", 1875, 2025, 3900], ["2020-09", 1885, 2044, 3929], ["2021-03", 1890, 2026, 3916], ["2021-12", 1995, 2117, 4112], ["2021-02", 1882, 2023, 3905], ["2021-07", 1926, 2058, 3984], ["2021-01", 1876, 2019, 3895], ["2021-04", 1910, 2042, 3952], ["2021-10", 1942, 2072, 4014], ["2021-09", 1940, 2076, 4016], ["2021-06", 1918, 2045, 3963], ["2021-11", 1970, 2099, 4069], ["2021-08", 1933, 2062, 3995], ["2021-05", 1912, 2049, 3961], ["2022-12", 1956, 2086, 4042], ["2022-01", 1986, 2097, 4083], ["2022-03", 2007, 2119, 4126], ["2022-09", 2016, 2136, 4152], ["2022-11", 2015, 2138, 4153], ["2022-07", 2028, 2148, 4176], ["2022-06", 2017, 2144, 4161], ["2022-04", 2028, 2148, 4176], ["2022-08", 2022, 2147, 4169], ["2022-02", 2006, 2114, 4120], ["2022-05", 2014, 2139, 4153], ["2022-10", 2013, 2145, 4158], ["2023-01", 1961, 2082, 4043], ["2023-04", 1941, 2058, 3999], ["2023-05", 1939, 2061, 4000], ["2023-08", 1951, 2071, 4022], ["2023-11", 1981, 2112, 4093], ["2023-12", 1986, 2105, 4091], ["2023-03", 1968, 2080, 4048], ["2023-09", 1968, 2093, 4061], ["2023-07", 1951, 2079, 4030], ["2023-06", 1947, 2076, 4023], ["2023-02", 1952, 2066, 4018], ["2023-10", 1971, 2097, 4068], ["2024-01", 1938, 2060, 3998], ["2024-04", 1929, 2074, 4003], ["2024-02", 1932, 2070, 4002], ["2024-06", 1939, 2071, 4010], ["2024-03", 1934, 2064, 3998], ["2024-08", 1762, 1924, 3686], ["2024-09", 1735, 1896, 3631], ["2024-11", 1758, 1929, 3687], ["2024-12", 1764, 1935, 3699], ["2024-07", 1764, 1920, 3684], ["2024-10", 1753, 1919, 3672], ["2024-05", 1937, 2072, 4009], ["2025-12", 1789, 1961, 3750], ["2025-05", 1749, 1940, 3689], ["2025-08", 1776, 1945, 3721], ["2025-09", 1785, 1951, 3736], ["2025-10", 1785, 1944, 3729], ["2025-02", 1728, 1908, 3636], ["2025-07", 1773, 1955, 3728], ["2025-03", 1716, 1900, 3616], ["2025-06", 1766, 1952, 3718], ["2025-11", 1794, 1962, 3756], ["2025-01", 1723, 1895, 3618], ["2026-01", 1789, 1966, 3755], ["2026-02", 1820, 1988, 3808], ["2026-03", 1823, 1982, 3805], ["2026-04", 1834, 1975, 3809], ["2026-05", 1844, 1984, 3828], ["2026-06", 1870, 1993, 3863], ["2026-07", 1871, 1997, 3868], ["2026-08", 1902, 2030, 3932], ["2026-09", 1913, 2038, 3951], ["2026-10", 1915, 2043, 3958], ["2026-11", 1918, 2058, 3976]];
+var CATS = ["Homens", "Mulheres"];
+var BAR_COLORS = ["#00b8d9", "#ff2d8f"];
+var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+var MESES_ABREV = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function parts(ref){ var p = ref.split("-"); return { y: +p[0], m: +p[1] }; }
+function fullLabel(ref){ var p = parts(ref); return MESES[p.m-1] + " de " + p.y; }
+function shortLabel(ref){ var p = parts(ref); return MESES_ABREV[p.m-1] + "/" + p.y; }
+function fmtNum(v){ return v.toLocaleString("pt-BR"); }
+function fmtMedia(v){ return v.toLocaleString("pt-BR",{minimumFractionDigits:1, maximumFractionDigits:1}); }
+function totalOf(d){ return d[d.length-1]; }
+var css = getComputedStyle(document.documentElement);
+function col(name){ return css.getPropertyValue(name).trim(); }
+var currentYear = "all";
+function filtered(){
+  if (currentYear === "all") return DATA;
+  return DATA.filter(function(d){ return d[0].slice(0,4) === currentYear; });
+}
+function renderChart1(){
+  var pts = filtered();
+  var W = 720, H = 300, L = 46, R = 10, T = 26, B = 46;
+  var iw = W - L - R, ih = H - T - B;
+  var maxV = 0;
+  pts.forEach(function(d){ var t = totalOf(d); if (t !== null && t > maxV) maxV = t; });
+  var yMax = Math.ceil(maxV / 500) * 500 || 500;
+  var n = pts.length;
+  var x = function(i){ return n === 1 ? L + iw/2 : L + (iw * i) / (n - 1); };
+  var y = function(v){ return T + ih - (v / yMax) * ih; };
+  var s = "";
+  var stepG = yMax / 5;
+  for (var g = 0; g <= yMax; g += stepG){
+    var gy = y(g);
+    s += '<line x1="'+L+'" y1="'+gy+'" x2="'+(W-R)+'" y2="'+gy+'" stroke="'+col("--border")+'" stroke-width="1"/>';
+    s += '<text x="'+(L-6)+'" y="'+(gy+3.5)+'" text-anchor="end" font-size="11" fill="'+col("--dim")+'">'+fmtNum(g)+'</text>';
+  }
+  var segs = [], cur = [];
+  pts.forEach(function(d,i){ if (totalOf(d) === null){ if (cur.length) segs.push(cur); cur = []; } else cur.push(i); });
+  if (cur.length) segs.push(cur);
+  segs.forEach(function(seg){
+    if (seg.length < 2) return;
+    var line = seg.map(function(i){ return x(i).toFixed(1)+","+y(totalOf(pts[i])).toFixed(1); }).join(" ");
+    var area = x(seg[0]).toFixed(1)+","+y(0)+" " + line + " " + x(seg[seg.length-1]).toFixed(1)+","+y(0);
+    s += '<polygon points="'+area+'" fill="'+col("--accent")+'" opacity="0.25"/>';
+    s += '<polyline points="'+line+'" fill="none" stroke="'+col("--accent-deep")+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  });
+  var peak = null;
+  pts.forEach(function(d,i){ if (totalOf(d) !== null && (peak === null || totalOf(d) > totalOf(pts[peak]))) peak = i; });
+  if (peak !== null){
+    var px = x(peak), py = y(totalOf(pts[peak]));
+    var anchor = px > W - 110 ? "end" : (px < 110 ? "start" : "middle");
+    s += '<circle cx="'+px+'" cy="'+py+'" r="5" fill="'+col("--hi")+'" stroke="'+col("--surface")+'" stroke-width="2"/>';
+    s += '<text x="'+px+'" y="'+(py-12)+'" text-anchor="'+anchor+'" font-size="11.5" font-weight="700" fill="'+col("--hi")+'">Pico: '+fmtNum(totalOf(pts[peak]))+'</text>';
+  }
+  pts.forEach(function(d,i){
+    s += '<circle class="hit1" data-i="'+i+'" cx="'+x(i)+'" cy="'+(totalOf(d)===null? T+ih/2 : y(totalOf(d)))+'" r="'+Math.max(7, iw/Math.max(n,1)/2)+'" fill="transparent"/>';
+  });
+  s += '<line x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="'+col("--border")+'"/>';
+  var step = n > 24 ? 6 : 1;
+  pts.forEach(function(d,i){
+    if (i % step !== 0 && i !== n-1) return;
+    s += '<text transform="rotate(-38 '+x(i)+' '+(T+ih+10)+')" x="'+x(i)+'" y="'+(T+ih+10)+'" text-anchor="end" font-size="10" fill="'+col("--dim")+'">'+shortLabel(d[0])+'</text>';
+  });
+  document.getElementById("chart1").innerHTML =
+    '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de linha do total mensal">' + s + "</svg>";
+  var note = document.getElementById("chart1-note");
+  if (peak !== null){
+    note.textContent = "Maior total do período exibido: " + fullLabel(pts[peak][0]) + ", com " + fmtNum(totalOf(pts[peak])) + " pessoas. Meses sem registro na fonte aparecem como interrupção na linha.";
+  } else {
+    note.textContent = "Meses sem registro na fonte aparecem como interrupção na linha.";
+  }
+  bindTip("chart1", "tip1", "hit1", pts, function(d){
+    return "<b>" + fullLabel(d[0]) + "</b><br>Total: " +
+      (totalOf(d) === null ? '<span class="tt-dim">sem registro na fonte</span>' : "<b>" + fmtNum(totalOf(d)) + "</b>");
+  });
+}
+function bindTip(containerId, tipId, cls, pts, htmlFn){
+  var wrap = document.getElementById(containerId).parentElement;
+  var tip = document.getElementById(tipId);
+  var hits = wrap.querySelectorAll("." + cls);
+  function show(el){
+    var d = pts[+el.getAttribute("data-i")];
+    tip.innerHTML = htmlFn(d);
+    var wr = wrap.getBoundingClientRect();
+    var er = el.getBoundingClientRect();
+    var cx = er.left + er.width/2 - wr.left;
+    var cy = er.top - wr.top;
+    tip.style.left = Math.max(70, Math.min(wr.width - 70, cx)) + "px";
+    tip.style.top = Math.max(46, cy) + "px";
+    tip.style.opacity = "1";
+  }
+  function hide(){ tip.style.opacity = "0"; }
+  hits.forEach(function(el){
+    el.addEventListener("pointerenter", function(){ show(el); });
+    el.addEventListener("pointerdown", function(){ show(el); });
+    el.addEventListener("pointerleave", hide);
+  });
+  wrap.addEventListener("pointerleave", hide);
+}
+function renderAnnual(){
+  var years = {};
+  DATA.forEach(function(d){
+    var y = d[0].slice(0,4);
+    if (!years[y]) years[y] = [];
+    if (totalOf(d) !== null) years[y].push(d);
+  });
+  var html = "";
+  Object.keys(years).sort().forEach(function(y){
+    var rows = years[y];
+    var avg = rows.reduce(function(a,d){return a+totalOf(d);},0)/rows.length;
+    var peak = rows.reduce(function(a,d){ return totalOf(d) > totalOf(a) ? d : a; }, rows[0]);
+    var low = rows.reduce(function(a,d){ return totalOf(d) < totalOf(a) ? d : a; }, rows[0]);
+    html += "<tr>" +
+      '<th scope="row" class="rowhead">' + y + '<span class="sub2">' + rows.length + (rows.length===1 ? " mês" : " meses") + " com registro</span></th>" +
+      '<td class="num">' + fmtMedia(avg) + "</td>" +
+      '<td class="num">' + fmtNum(totalOf(peak)) + '<span class="cellsub">' + shortLabel(peak[0]) + "</span></td>" +
+      '<td class="num">' + fmtNum(totalOf(low)) + '<span class="cellsub">' + shortLabel(low[0]) + "</span></td>" +
+      "</tr>";
+  });
+  document.getElementById("annual-body").innerHTML = html;
+}
+function renderMonthly(){
+  var pts = filtered().slice().reverse();
+  var title = document.getElementById("monthly-title");
+  title.textContent = "Detalhamento mês a mês" + (currentYear === "all" ? "" : " · " + currentYear);
+  var html = "";
+  pts.forEach(function(d){
+    html += "<tr>" + '<th scope="row" class="rowhead">' + fullLabel(d[0]) + "</th>";
+    for (var k = 1; k < d.length - 1; k++){
+      html += '<td class="num">' + (d[k]===null ? "—" : fmtNum(d[k])) + "</td>";
+    }
+    html += '<td class="num strong">' + (totalOf(d)===null ? '<span class="gap-note">sem registro</span>' : fmtNum(totalOf(d))) + "</td></tr>";
+  });
+  document.getElementById("monthly-body").innerHTML = html;
+}
+function renderAll(){ renderChart1(); renderMonthly(); }
+document.querySelectorAll(".chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    currentYear = chip.getAttribute("data-year");
+    document.querySelectorAll(".chip").forEach(function(c){
+      c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+    });
+    renderAll();
+  });
+});
+if (window.matchMedia){
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  if (mq.addEventListener) mq.addEventListener("change", function(){ renderChart1(); });
+}
+renderAnnual();
+renderAll();
+</script>
+</body>
+</html>
